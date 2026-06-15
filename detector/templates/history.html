@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>History</h2>
+
+{% for item in data %}
+    <p>{{ item.created_at }}</p>
+    <a href="{% url 'result' item.id %}">View</a>
+{% endfor %}
+
+{% endblock %}
+
+
+
+<style>
+    body {
+        background: linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+        color: white;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .page-title {
+        text-align: center;
+        margin-bottom: 30px;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    .glass-card {
+        background: rgba(255,255,255,0.05);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        border: 1px solid rgba(255,255,255,0.1);
+        padding: 25px;
+        transition: 0.3s ease;
+    }
+
+    .glass-card:hover {
+        box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+
+    .table thead {
+        background: rgba(255,255,255,0.08);
+    }
+
+    .table th, .table td {
+        vertical-align: middle;
+        text-align: center;
+        color: white;
+    }
+
+    .table tbody tr {
+        transition: 0.2s ease;
+    }
+
+    .table tbody tr:hover {
+        background: rgba(255,255,255,0.08);
+        transform: scale(1.01);
+    }
+
+    .image-preview {
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+    .image-preview:hover {
+        transform: scale(1.1);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    .btn-gradient {
+        background: linear-gradient(45deg,#00cec9,#6c5ce7);
+        border: none;
+        color: white;
+    }
+
+    .btn-gradient:hover {
+        opacity: 0.9;
+        transform: scale(1.05);
+    }
+
+</style>
+
+<div class="container mt-5">
+
+    <h2 class="page-title">📊 Detection History</h2>
+
+
+    <div class="text-end mb-3">
+        <a href="<a href="{% url 'export' %}"></a>" class="btn btn-gradient">Export CSV</a>
+    </div>
+    
+
+    <div class="glass-card">
+        <table class="table table-borderless table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Image</th>
+                    <th>Objects</th>
+                    <th>Total</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for d in data %}
+                <tr>
+                    <td>{{ d.id }}</td>
+                    <td>
+                        <img src="{{ d.image.url }}" width="80" class="image-preview">
+                    </td>
+                    <td>{{ d.detected_objects }}</td>
+                    <td><strong>{{ d.total_objects }}</strong></td>
+                    <td>{{ d.created_at }}</td>
+                    <td>
+                        <a href="<a href="{% url 'delete' d.id %}"></a>" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+

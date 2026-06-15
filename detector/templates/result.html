@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Detection Result</h2>
+
+<p><b>Objects:</b> {{ d.detected_objects }}</p>
+<p><b>Total:</b> {{ d.total_objects }}</p>
+
+<img src="{{ d.result_image.url }}" width="500">
+
+{% endblock %}
+
+<style>
+    body {
+        background: linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+        color: white;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .page-title {
+        text-align: center;
+        font-weight: 600;
+        letter-spacing: 1px;
+        margin-bottom: 40px;
+    }
+
+    .glass-card {
+        background: rgba(255,255,255,0.05);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        border: 1px solid rgba(255,255,255,0.1);
+        padding: 25px;
+        transition: 0.3s ease;
+    }
+
+    .glass-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+
+    .image-title {
+        font-weight: 500;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+
+    .result-img {
+        border-radius: 15px;
+        transition: 0.3s;
+    }
+
+    .result-img:hover {
+        transform: scale(1.03);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    .stats-card {
+        margin-top: 30px;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .stat-number {
+        font-size: 22px;
+        font-weight: 600;
+        color: #00cec9;
+    }
+</style>
+
+<div class="container mt-5">
+
+    <h2 class="page-title">🎯 AI Detection Result</h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="glass-card">
+                <h5 class="image-title">Original Image</h5>
+                <img src="{{ d.image.url }}" class="img-fluid result-img">
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="glass-card">
+                <h5 class="image-title">Detected Image</h5>
+                <img src="{{ d.result_image.url }}" class="img-fluid result-img">
+            </div>
+        </div>
+
+    </div>
+
+    <div class="glass-card stats-card mt-4">
+        <p><strong>Detected Objects:</strong></p>
+        <div class="stat-number"></div>
+        <hr style="border-color: rgba(255,255,255,0.2);">
+        <p><strong>Total Objects:</strong></p>
+        <div class="stat-number">div>
+    </div>
+
+</div>
+
